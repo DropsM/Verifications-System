@@ -1,0 +1,661 @@
+﻿
+    <title>Employee Verification Notifications - Admin Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+      
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: #f0f9ff;
+            border-bottom: 2px solid #bae6fd;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #0ea5e9;
+            background: white;
+            color: #0284c7;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+            .filter-btn:hover {
+                background: #0ea5e9;
+                color: white;
+                transform: translateY(-2px);
+            }
+
+            .filter-btn.active {
+                background: #0ea5e9;
+                color: white;
+            }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            background: #0ea5e9;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+            .action-btn:hover {
+                background: #0284c7;
+                transform: translateY(-2px);
+            }
+
+            .action-btn.secondary {
+                background: #64748b;
+            }
+
+                .action-btn.secondary:hover {
+                    background: #475569;
+                }
+
+        .notifications-list {
+            max-height: 650px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 20px 30px;
+            border-bottom: 1px solid #e0f2fe;
+            display: flex;
+            gap: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+            .notification-item:hover {
+                background: #f0f9ff;
+            }
+
+            .notification-item.unread {
+                background: #e0f2fe;
+                border-left: 4px solid #0ea5e9;
+            }
+
+                .notification-item.unread:hover {
+                    background: #bae6fd;
+                }
+
+        .checkbox {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            margin-top: 5px;
+            cursor: pointer;
+            accent-color: #0ea5e9;
+        }
+
+        .notification-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .icon-verified {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .icon-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .icon-failed {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .icon-document {
+            background: #dbeafe;
+            color: #0284c7;
+        }
+
+        .icon-alert {
+            background: #fecaca;
+            color: #991b1b;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .notification-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .notification-time {
+            font-size: 12px;
+            color: #64748b;
+            flex-shrink: 0;
+            margin-left: 15px;
+        }
+
+        .notification-message {
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .notification-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #475569;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #0284c7;
+        }
+
+        .notification-meta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-verified {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .badge-failed {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .badge-document {
+            background: #dbeafe;
+            color: #0284c7;
+        }
+
+        .badge-urgent {
+            background: #fecaca;
+            color: #991b1b;
+        }
+
+        .action-button {
+            padding: 5px 12px;
+            border: none;
+            background: #0ea5e9;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+            .action-button:hover {
+                background: #0284c7;
+            }
+
+            .action-button.secondary {
+                background: #64748b;
+            }
+
+                .action-button.secondary:hover {
+                    background: #475569;
+                }
+
+        .unread-indicator {
+            width: 8px;
+            height: 8px;
+            background: #0ea5e9;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 30px;
+            color: #64748b;
+        }
+
+        .empty-state-icon {
+            font-size: 72px;
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+
+        .empty-state h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 25px 30px;
+            background: #f0f9ff;
+            border-top: 2px solid #bae6fd;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0284c7;
+        }
+
+        .stat-icon {
+            font-size: 18px;
+            margin-right: 5px;
+        }
+
+       
+    </style>
+
+
+
+        <div class="controls">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">All Notifications</button>
+                <button class="filter-btn" data-filter="unread">Unread</button>
+                <button class="filter-btn" data-filter="verified">Verified</button>
+                <button class="filter-btn" data-filter="pending">Pending Review</button>
+                <button class="filter-btn" data-filter="failed">Failed Verification</button>
+                <button class="filter-btn" data-filter="document">Documents</button>
+            </div>
+            <div class="actions">
+                <button class="action-btn" onclick="markAllRead()">Mark All Read</button>
+                <button class="action-btn secondary" onclick="deleteSelected()">Archive Selected</button>
+            </div>
+        </div>
+
+        <div class="notifications-list" id="notificationsList">
+            <!-- Notifications will be inserted here -->
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">📊 Total Notifications</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">⚡ Unread</span>
+                <span class="stat-value" id="unreadCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">✅ Verified Today</span>
+                <span class="stat-value" id="verifiedCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">⏳ Pending Review</span>
+                <span class="stat-value" id="pendingCount">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample notifications data for government employee verification system
+        let notifications = [
+            {
+                id: 1,
+                type: 'verified',
+                title: 'Employee Verification Complete',
+                message: 'All verification checks passed successfully for employee registration.',
+                employeeName: 'Thabo Mbeki',
+                employeeId: 'EMP-2024-1547',
+                details: {
+                    tax: 'Verified ✓',
+                    uif: 'Verified ✓',
+                    id: 'Verified ✓'
+                },
+                time: '3 minutes ago',
+                unread: true
+            },
+            {
+                id: 2,
+                type: 'failed',
+                title: 'TAX Number Verification Failed',
+                message: 'Unable to verify TAX number. Employee requires manual review.',
+                employeeName: 'Nomsa Dlamini',
+                employeeId: 'EMP-2024-1548',
+                details: {
+                    tax: 'Failed ✗',
+                    uif: 'Verified ✓',
+                    id: 'Verified ✓'
+                },
+                time: '12 minutes ago',
+                unread: true
+            },
+            {
+                id: 3,
+                type: 'document',
+                title: 'New Documents Uploaded',
+                message: 'Employee has uploaded required verification documents for review.',
+                employeeName: 'Sipho Khumalo',
+                employeeId: 'EMP-2024-1549',
+                details: {
+                    documents: 'ID Copy, Proof of Address, Bank Statement'
+                },
+                time: '28 minutes ago',
+                unread: true
+            },
+            {
+                id: 4,
+                type: 'pending',
+                title: 'Awaiting Document Upload',
+                message: 'Employee verification on hold - waiting for required documents.',
+                employeeName: 'Lerato Moloi',
+                employeeId: 'EMP-2024-1550',
+                details: {
+                    tax: 'Verified ✓',
+                    uif: 'Verified ✓',
+                    id: 'Verified ✓',
+                    missingDocs: 'ID Copy, Bank Statement'
+                },
+                time: '1 hour ago',
+                unread: true
+            },
+            {
+                id: 5,
+                type: 'failed',
+                title: 'UIF Number Mismatch',
+                message: 'UIF number does not match government records. Requires investigation.',
+                employeeName: 'Zanele Ndlovu',
+                employeeId: 'EMP-2024-1551',
+                details: {
+                    tax: 'Verified ✓',
+                    uif: 'Failed ✗',
+                    id: 'Verified ✓'
+                },
+                time: '2 hours ago',
+                unread: true
+            },
+            {
+                id: 6,
+                type: 'verified',
+                title: 'Bulk Verification Completed',
+                message: '5 employees successfully verified in batch process.',
+                time: '3 hours ago',
+                unread: false
+            },
+            {
+                id: 7,
+                type: 'document',
+                title: 'Document Verification Required',
+                message: 'Uploaded ID document quality is insufficient. Employee notified to resubmit.',
+                employeeName: 'Mandla Zwane',
+                employeeId: 'EMP-2024-1552',
+                details: {
+                    issue: 'Poor image quality'
+                },
+                time: '4 hours ago',
+                unread: false
+            },
+            {
+                id: 8,
+                type: 'alert',
+                title: 'Duplicate ID Number Detected',
+                message: 'ID number already exists in system. Possible duplicate registration.',
+                employeeName: 'Precious Sithole',
+                employeeId: 'EMP-2024-1553',
+                details: {
+                    conflictingId: 'EMP-2023-0892'
+                },
+                time: '5 hours ago',
+                unread: true
+            },
+            {
+                id: 9,
+                type: 'pending',
+                title: 'Manual Review Required',
+                message: 'Automated verification flagged discrepancies. Admin review needed.',
+                employeeName: 'Bongani Mahlangu',
+                employeeId: 'EMP-2024-1554',
+                details: {
+                    tax: 'Under Review',
+                    uif: 'Verified ✓',
+                    id: 'Under Review'
+                },
+                time: '6 hours ago',
+                unread: false
+            },
+            {
+                id: 10,
+                type: 'verified',
+                title: 'Re-verification Successful',
+                message: 'Employee data re-verified after document update.',
+                employeeName: 'Andile Mokoena',
+                employeeId: 'EMP-2024-1555',
+                details: {
+                    tax: 'Verified ✓',
+                    uif: 'Verified ✓',
+                    id: 'Verified ✓'
+                },
+                time: '1 day ago',
+                unread: false
+            }
+        ];
+
+        let currentFilter = 'all';
+        let selectedIds = new Set();
+
+        const iconMap = {
+            verified: '✅',
+            pending: '⏳',
+            failed: '❌',
+            document: '📄',
+            alert: '🚨'
+        };
+
+        function renderNotifications() {
+            const container = document.getElementById('notificationsList');
+            let filtered = notifications;
+
+            if (currentFilter === 'unread') {
+                filtered = notifications.filter(n => n.unread);
+            } else if (currentFilter !== 'all') {
+                filtered = notifications.filter(n => n.type === currentFilter);
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <h3>No Notifications Found</h3>
+                        <p>All employee verifications are up to date</p>
+                    </div>
+                `;
+                updateStats();
+                return;
+            }
+
+            container.innerHTML = filtered.map(n => `
+                <div class="notification-item ${n.unread ? 'unread' : ''}" data-id="${n.id}">
+                    <input type="checkbox" class="checkbox" onchange="toggleSelect(${n.id})" ${selectedIds.has(n.id) ? 'checked' : ''}>
+                    <div class="notification-icon icon-${n.type}">
+                        ${iconMap[n.type]}
+                    </div>
+                    <div class="notification-content" onclick="markAsRead(${n.id})">
+                        <div class="notification-header">
+                            <div class="notification-title">${n.title}</div>
+                            <div class="notification-time">${n.time}</div>
+                        </div>
+                        <div class="notification-message">${n.message}</div>
+                        ${n.employeeName ? `
+                            <div class="notification-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Employee:</span>
+                                    <span>${n.employeeName}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">ID:</span>
+                                    <span>${n.employeeId}</span>
+                                </div>
+                            </div>
+                        ` : ''}
+                        ${n.details ? `
+                            <div class="notification-details">
+                                ${Object.entries(n.details).map(([key, value]) => `
+                                    <div class="detail-item">
+                                        <span class="detail-label">${key.toUpperCase()}:</span>
+                                        <span>${value}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        <div class="notification-meta">
+                            <span class="badge badge-${n.type}">${n.type}</span>
+                            ${n.unread ? '<div class="unread-indicator"></div>' : ''}
+                            ${n.employeeId ? '<button class="action-button" onclick="viewEmployee(event, \'' + n.employeeId + '\')">View Details</button>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('totalCount').textContent = notifications.length;
+            document.getElementById('unreadCount').textContent = notifications.filter(n => n.unread).length;
+            document.getElementById('verifiedCount').textContent = notifications.filter(n => n.type === 'verified').length;
+            document.getElementById('pendingCount').textContent = notifications.filter(n => n.type === 'pending').length;
+        }
+
+        function toggleSelect(id) {
+            if (selectedIds.has(id)) {
+                selectedIds.delete(id);
+            } else {
+                selectedIds.add(id);
+            }
+            renderNotifications();
+        }
+
+        function markAsRead(id) {
+            const notification = notifications.find(n => n.id === id);
+            if (notification) {
+                notification.unread = false;
+                renderNotifications();
+            }
+        }
+
+        function markAllRead() {
+            notifications.forEach(n => n.unread = false);
+            renderNotifications();
+        }
+
+        function deleteSelected() {
+            if (selectedIds.size === 0) {
+                alert('Please select notifications to archive');
+                return;
+            }
+            if (confirm(`Archive ${selectedIds.size} notification(s)?`)) {
+                notifications = notifications.filter(n => !selectedIds.has(n.id));
+                selectedIds.clear();
+                renderNotifications();
+            }
+        }
+
+        function viewEmployee(event, employeeId) {
+            event.stopPropagation();
+            alert(`Opening employee record: ${employeeId}\n\nThis would navigate to the employee details page.`);
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                renderNotifications();
+            });
+        });
+
+        // Initial render
+        renderNotifications();
+    </script>

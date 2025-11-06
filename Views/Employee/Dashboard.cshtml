@@ -1,0 +1,310 @@
+﻿@model EmployeeVerification.Models.Employee
+@{
+    ViewData["Title"] = "Employee Dashboard";
+    Layout = "_Layout";
+
+    var hour = DateTime.Now.Hour;
+    var greeting = hour >= 5 && hour < 12 ? "Good Morning"
+                 : hour >= 12 && hour < 17 ? "Good Afternoon"
+                 : "Good Evening";
+
+    var totalDocs = 4;
+    var totalStages = 3;
+    var docProgress = (Model.UploadedDocs / (double)totalDocs) * 0.35;
+    var stageProgress = Model.VerificationStatus switch
+    {
+        "Pending" => 0.0,
+        "Under Review" => (1.0 / totalStages) * 0.65,
+        "Approved" => (3.0 / totalStages) * 0.65,
+        _ => 0.0
+    };
+    var progress = Math.Clamp(docProgress + stageProgress, 0.0, 1.0);
+}
+<div class="dashboard-container">
+    <div class="header">
+        <h1>Welcome, @Model.FullName 👋</h1>
+        <p>@greeting! Here’s your current verification overview.</p>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="main-grid">
+        <div class="profile-card">
+            <div class="profile-header">
+                <img src="~/img/testimonial-1.jpg" alt="Profile Picture" />
+                <div>
+                    <h2>@Model.FullName</h2>
+                    <p><strong>Employee ID:</strong> @Model.EmployeeId</p>
+                    <p><strong>Email:</strong> @Model.Email</p>
+                    <p><strong>Department:</strong> @Model.Department</p>
+                    <span class="status-badge @Model.VerificationStatus.ToLower()">@Model.VerificationStatus</span>
+                </div>
+            </div>
+
+            <div class="progress-wrapper">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:@((progress * 100).ToString("F0"))%"></div>
+                </div>
+                <p class="progress-text">@((progress * 100).ToString("F0"))% Complete</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h3>Quick Actions</h3>
+            <div class="action-grid">
+                <a asp-controller="Documents" asp-action="Upload" class="action-btn">
+                    📂 Upload Documents
+                </a>
+                <a asp-controller="Employee" asp-action="Profile" class="action-btn">
+                    👤 View Profile
+                </a>
+                <a asp-controller="Verification" asp-action="Track" class="action-btn">
+                    ✅ Track Verification
+                </a>
+                <a asp-controller="Home" asp-action="Index" class="action-btn logout">
+                    🚪 Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Required Documents Section -->
+    <div class="documents-section">
+        <h3>Required Documents</h3>
+        <div class="doc-grid">
+            <div class="doc-card uploaded">
+                <div class="icon">📄</div>
+                <p>Certified Identity Document</p>
+                <small>Uploaded & Verified</small>
+            </div>
+          
+            <div class="doc-card uploaded">
+                <div class="icon">🏠</div>
+                <p>Proof of Address</p>
+                <small>Uploaded & Verified</small>
+            </div>
+
+
+            <div class="doc-card uploaded">
+                <div class="icon">📝</div>
+                <p>Proof of Employment</p>
+                <small>Uploaded - Under Review</small>
+            </div>
+
+
+            <div class="doc-card">
+                <div class="icon">🛡</div>
+                <p>Tax Clearance</p>
+                <small>Pending Upload</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verification Summary -->
+    <div class="summary-section">
+        <h3>Verification Summary</h3>
+        <ul>
+            <li><strong>Documents Uploaded:</strong> @Model.UploadedDocs / 4</li>
+            <li><strong>Verification Status:</strong> @Model.VerificationStatus</li>
+            <li><strong>Last Updated:</strong> @DateTime.Now.ToString("dd MMM yyyy")</li>
+        </ul>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-family: 'Segoe UI', sans-serif;
+        color: #333;
+    }
+
+    .dashboard-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 20px;
+        color: #333;
+    }
+
+    .header {
+        background: rgba(255,255,255,0.95);
+        border-radius: 20px;
+        padding: 25px 35px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+        .header h1 {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+    .main-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .profile-card {
+        background: rgba(255,255,255,0.95);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 20px;
+        margin-bottom: 15px;
+    }
+
+        .profile-header img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 10px rgba(102,126,234,0.3);
+        }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+        .status-badge.approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-badge.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-badge["under review"], .status-badge.under {
+            background: #fde68a;
+            color: #92400e;
+        }
+
+    .progress-wrapper {
+        margin-top: 15px;
+    }
+
+    .progress-bar {
+        width: 100%;
+        background: #e5e7eb;
+        height: 12px;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 12px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        transition: width 0.5s ease;
+    }
+
+    .progress-text {
+        font-size: 14px;
+        color: #555;
+        margin-top: 8px;
+    }
+
+    .quick-actions {
+        background: rgba(255,255,255,0.95);
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+        .quick-actions h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+    .action-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .action-btn {
+        text-decoration: none;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 12px 18px;
+        border-radius: 12px;
+        text-align: center;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(102,126,234,0.4);
+        }
+
+        .action-btn.logout {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+    .documents-section {
+        background: rgba(255,255,255,0.95);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+    }
+
+    .doc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .doc-card {
+        border: 2px dashed #ccc;
+        border-radius: 15px;
+        text-align: center;
+        padding: 20px;
+        transition: all 0.3s ease;
+        background: #f9fafb;
+    }
+
+        .doc-card.uploaded {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        .doc-card .icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+    .summary-section {
+        background: rgba(255,255,255,0.95);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+        .summary-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .summary-section li {
+            margin: 10px 0;
+            color: #555;
+        }
+</style>

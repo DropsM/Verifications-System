@@ -1,0 +1,196 @@
+﻿ @model List<Employee>
+
+
+    <link href="~/css/Custom.css" rel="stylesheet">
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Employee Management</h1>
+            <p>Employee verification and management </p>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-title">Total Employees</div>
+                    <div class="metric-value">12,487</div>
+                    <div class="metric-change positive">↗ +15.3% from last month</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Verified</div>
+                    <div class="metric-value">8,293</div>
+                    <div class="metric-change positive">↗ +8.2% from last month</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Rejected</div>
+                    <div class="metric-value">1,642</div>
+                    <div class="metric-change negative">↘ -2.1% from last month</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Approval Rate</div>
+                    <div class="metric-value">24.8%</div>
+                    <div class="metric-change positive">↗ +3.7% from last month</div>
+                </div>
+            </div>
+        </header>
+
+       
+
+        <h2>Recent Activity</h2>
+
+        <!--  Search Filters -->
+        <div class="filter-container">
+            <input type="text" id="employeeNo" placeholder="Search by Employee Number" />
+            <input type="text" id="department" placeholder="Search by Department" />
+            <input type="text" id="status" placeholder="Search by Status" />
+            <button id="searchBtn">Search</button>
+            <button id="clearBtn">Clear</button>
+        </div>
+
+        <table class="table table-striped" id="employeeTable">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Employee No</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Department</th>
+                    <th>Enrollment Date</th>
+                </tr>
+            </thead>
+            @await Html.PartialAsync("_EmployeesTable", Model)
+        </table>
+
+        <!-- Pagination Buttons -->
+        <div class="pagination">
+            <button id="prevBtn" @(ViewBag.CurrentPage == 1 ? "disabled" : "")>Previous</button>
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <button class="page-btn @(i == ViewBag.CurrentPage ? "active" : "")" data-page="@i">@i</button>
+            }
+
+            <button id="nextBtn" @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")>Next</button>
+        </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const tableBody = document.querySelector("#employeeTable tbody");
+                const searchBtn = document.getElementById("searchBtn");
+                const clearBtn = document.getElementById("clearBtn");
+
+                function getFilters() {
+                    return {
+                        status: document.getElementById("status").value.trim(),
+                        employeeNo: document.getElementById("employeeNo").value.trim(),
+                        department: document.getElementById("department").value.trim()
+                    };
+                }
+
+                function loadPage(page = 1) {
+                    const { status, employeeNo, department } = getFilters();
+                    const url = `/Admin/EmployeeManagement?page=${page}&status=${status}&employeeNo=${employeeNo}&department=${department}`;
+
+                    fetch(url, { headers: { "X-Requested-With": "XMLHttpRequest" } })
+                        .then(response => response.text())
+                        .then(html => {
+                            tableBody.innerHTML = html;
+                            updatePagination(page);
+                        })
+                        .catch(err => console.error(err));
+                }
+
+                function updatePagination(currentPage) {
+                    document.querySelectorAll(".page-btn").forEach(btn => {
+                        btn.classList.toggle("active", btn.dataset.page == currentPage);
+                    });
+
+                    document.getElementById("prevBtn").disabled = (currentPage == 1);
+                    document.getElementById("nextBtn").disabled = (currentPage == @ViewBag.TotalPages);
+                }
+
+                // Event listeners
+                document.querySelectorAll(".page-btn").forEach(btn => {
+                    btn.addEventListener("click", () => loadPage(btn.dataset.page));
+                });
+
+                document.getElementById("prevBtn").addEventListener("click", () => {
+                    const active = document.querySelector(".page-btn.active");
+                    if (active && active.previousElementSibling?.classList.contains("page-btn")) {
+                        loadPage(active.previousElementSibling.dataset.page);
+                    }
+                });
+
+                document.getElementById("nextBtn").addEventListener("click", () => {
+                    const active = document.querySelector(".page-btn.active");
+                    if (active && active.nextElementSibling?.classList.contains("page-btn")) {
+                        loadPage(active.nextElementSibling.dataset.page);
+                    }
+                });
+
+                searchBtn.addEventListener("click", () => loadPage(1));
+                clearBtn.addEventListener("click", () => {
+                    document.getElementById("status").value = "";
+                    document.getElementById("employeeNo").value = "";
+                    document.getElementById("department").value = "";
+                    loadPage(1);
+                });
+            });
+        </script>
+
+        <style>
+            .filter-container {
+                display: flex;
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+
+                .filter-container input {
+                    padding: 6px;
+                    border: 1px solid #ccc;
+                    border-radius: 6px;
+                    width: 200px;
+                }
+
+                .filter-container button {
+                    padding: 6px 12px;
+                    border: none;
+                    border-radius: 6px;
+                    background: #007bff;
+                    color: white;
+                    cursor: pointer;
+                }
+
+                    .filter-container button:hover {
+                        background: #0056b3;
+                    }
+
+            .pagination {
+                display: flex;
+                justify-content: center;
+                gap: 8px;
+                margin-top: 20px;
+            }
+
+                .pagination button {
+                    padding: 8px 14px;
+                    border: 1px solid #ccc;
+                    background: #f9f9f9;
+                    border-radius: 6px;
+                    cursor: pointer;
+                }
+
+                    .pagination button.active {
+                        background-color: #007bff;
+                        color: white;
+                        border-color: #007bff;
+                    }
+
+                    .pagination button:disabled {
+                        opacity: 0.5;
+                        cursor: not-allowed;
+                    }
+        </style>
+    </div>  
+</body>
+</html>

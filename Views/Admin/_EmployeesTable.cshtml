@@ -1,0 +1,62 @@
+﻿@model List<Employee>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Photo</th>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Department</th>
+            <th>Enrollment Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            var statusClass = emp.Status?.ToLower() switch
+            {
+                "verified" => "status-badge status-active",
+                "rejected" => "status-badge status-inactive",
+                _ => "status-badge status-pending"
+            };
+
+            <tr>
+                <td><img src="~/images/@emp.Photo" width="50" height="50" style="border-radius:50%" /></td>
+                <td>@emp.EmployeeId</td>
+                <td>@emp.FirstName</td>
+                <td>@emp.Email</td>
+                <td><span class="@statusClass">@emp.Status</span></td>
+                <td>@emp.Department</td>
+                <td>@emp.EnrollmentDate.ToShortDateString()</td>
+                <td>
+                    <div class="action-buttons">
+                        <a asp-controller="Admin"
+                           asp-action="EmployeeDetails"
+                           asp-route-id="@emp.EmployeeId"
+                           class="btn-small btn-view">View</a>
+                        <a href="javascript:void(0);" class="btn-small btn-edit approve-btn" data-id="@emp.EmployeeId">Approve</a>
+                        <a href="javascript:void(0);" class="btn-small btn-delete reject-btn" data-id="@emp.EmployeeId">Reject</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Pagination -->
+@if (ViewBag.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link" href="#" data-page="@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

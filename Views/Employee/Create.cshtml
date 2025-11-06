@@ -1,0 +1,121 @@
+﻿@model EmployeeVerification.Models.ValidationSA
+
+@{
+    ViewData["Title"] = "Create Employee";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f0f4ff, #e3f2fd);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+        margin-top: 60px;
+    }
+
+    .card {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        border: none;
+        border-radius: 12px;
+        background-color: #ffffff;
+    }
+
+    h1 {
+        text-align: center;
+        font-weight: 700;
+        color: #0d47a1;
+        margin-bottom: 30px;
+    }
+
+    label {
+        font-weight: 600;
+        color: #37474f;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 10px 14px;
+        border: 1px solid #b0bec5;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .form-control:focus {
+            border-color: #1976d2;
+            box-shadow: 0 0 6px rgba(25, 118, 210, 0.3);
+        }
+
+    .btn-primary {
+        background-color: #1976d2;
+        border-color: #1976d2;
+        border-radius: 8px;
+        padding: 10px 25px;
+        transition: all 0.3s ease;
+        width: 100%;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+        .btn-primary:hover {
+            background-color: #0d47a1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(13, 71, 161, 0.3);
+        }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: #1976d2;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+        .back-link:hover {
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+</style>
+
+<div class="container">
+    <h1>fill this form to proceed</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4">
+                <form asp-action="Create" asp-controller="Employee" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="IdNumber" class="control-label"></label>
+                        <input asp-for="IdNumber" class="form-control" placeholder="Enter Valid ID number" />
+                        <span asp-validation-for="IdNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="sarsNumber" class="control-label"></label>
+                        <input asp-for="sarsNumber" class="form-control" placeholder="Enter  Valid SARS number" />
+                        <span asp-validation-for="sarsNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="uifNumber" class="control-label"></label>
+                        <input asp-for="uifNumber" class="form-control" placeholder="Enter Valid UIF number" />
+                        <span asp-validation-for="uifNumber" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+
+                <a asp-action="Dashboard" class="back-link mt-3">← Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    }

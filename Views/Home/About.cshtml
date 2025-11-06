@@ -1,0 +1,229 @@
+﻿@{
+    Layout = "~/Views/Shared/_CustomLayout.cshtml";
+    ViewData["Title"] = "About";
+}
+<link rel="stylesheet" href="~/css/landingPage.css" />
+
+
+
+    <title>About Us | Ghost Busters</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Heebo', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: #222;
+        }
+
+        header {
+            background-color: #2e88e5;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            header img {
+                height: 50px;
+            }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: 500;
+        }
+
+            nav a:hover {
+                text-decoration: underline;
+            }
+
+        .about-hero {
+            background-color: #2e88e5;
+            color: white;
+            text-align: center;
+            padding: 100px 10%;
+        }
+
+            .about-hero h1 {
+                font-size: 48px;
+                margin-bottom: 20px;
+            }
+
+            .about-hero p {
+                font-size: 18px;
+                max-width: 700px;
+                margin: 0 auto;
+                line-height: 1.6;
+            }
+
+        .about-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            padding: 80px 10%;
+            flex-wrap: wrap;
+        }
+
+            .about-section img {
+                width: 400px;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+
+        .about-text {
+            max-width: 600px;
+        }
+
+            .about-text h2 {
+                color: #2e88e5;
+                margin-bottom: 20px;
+                font-size: 30px;
+            }
+
+            .about-text p {
+                line-height: 1.7;
+                margin-bottom: 15px;
+                color: #444;
+            }
+
+        .values {
+            background-color: white;
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+            .values h2 {
+                color: #2e88e5;
+                margin-bottom: 50px;
+                font-size: 32px;
+            }
+
+        .value-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: #f5f8ff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            }
+
+            .card h3 {
+                color: #222;
+                margin-bottom: 15px;
+            }
+
+        footer {
+            background-color: #2e88e5;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 80px;
+        }
+
+            footer p {
+                font-size: 14px;
+            }
+    </style>
+<body>
+
+  
+
+    <section class="about-hero">
+        <h1>About Ghost Busters</h1>
+        <p>We’re on a mission to make government employee verification faster, safer, and more transparent through secure digital solutions.</p>
+    </section>
+
+    <section class="about-section">
+        <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="Team Collaboration">
+        <div class="about-text">
+            <h2>Who We Are</h2>
+            <p>Ghost Busters is a trusted verification platform dedicated to streamlining the hiring and background check process for government departments and agencies. We provide cutting-edge solutions that ensure all employee data is authentic, secure, and compliant with national verification standards.</p>
+            <p>Our platform integrates advanced encryption, reliable databases, and smart automation to verify employment details accurately — eliminating delays and manual errors.</p>
+        </div>
+    </section>
+
+    <section class="values">
+        <h2>Our Core Values</h2>
+        <div class="value-cards">
+            <div class="card">
+                <h3>🔒 Security First</h3>
+                <p>We prioritize data privacy and ensure that every verification meets strict security protocols.</p>
+            </div>
+            <div class="card">
+                <h3>⚡ Efficiency</h3>
+                <p>Our automated systems reduce verification times, helping departments hire faster with full confidence.</p>
+            </div>
+            <div class="card">
+                <h3>🤝 Transparency</h3>
+                <p>We believe in clear processes, open communication, and integrity in every verification.</p>
+            </div>
+            <div class="card">
+                <h3>🌍 Compliance</h3>
+                <p>All our solutions align with government regulations and POPIA standards to ensure full legal compliance.</p>
+            </div>
+        </div>
+    </section>
+</body>
+
+
+
+
+<!-- Footer -->
+<footer id="contact">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h1>Services</h1>
+                <a href="#">Employment Verification</a>
+                <a href="#">Background Checks</a>
+                <a href="#">Security Clearance</a>
+                <a href="#">Education Verification</a>
+            </div>
+            <div class="footer-section">
+                <h1>Resources</h1>
+                <a href="#">Documentation</a>
+                <a href="#">API Reference</a>
+                <a href="#">Compliance Guide</a>
+                <a href="#">Support Center</a>
+            </div>
+            <div class="footer-section">
+                <h1>Company</h1>
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Support</a>
+            </div>
+            <div class="footer-section">
+                <h1>Contact</h1>
+                <a href="tel:222-031-562-GHOST-BUSTERS">2-031-GHOST-BUSTERS</a>
+                <a href="mailto:support@govverify.gov">support@gostbusters.gov</a>
+                <a href="#">Live Chat Support</a>
+                <a href="#">Schedule Consultation</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Ghost Busters. All rights reserved. | Certified Government Contractor</p>
+        </div>
+    </div>
+</footer>
+
+<script src="~/js/landingPage.js"></script>

@@ -1,0 +1,60 @@
+﻿<link rel="stylesheet" href="~/css/landingPage.css" />
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="" name="keywords">
+<meta content="" name="description">
+
+
+<link rel="stylesheet" href="~/css/landingPage.css" />
+
+<meta charset="utf-8">
+<title>Ghost Busters</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="" name="keywords">
+<meta content="" name="description">
+
+
+<header>
+    <nav class="container navbar">
+        <div class="logo">
+            <a asp-area="" asp-controller="Home" asp-action="Index">
+                <img src="~/img/logo-2.png" alt="GovVerify Logo" style="width: 140px; height: 40px;">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Features">Features</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="About">About Us</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </li>
+            <li class="nav-item">
+                <a class="log btn-login" asp-area="" asp-controller="Home" asp-action="Login">Login</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<div class="content">
+        
+        
+
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+
+
+
+    </div>
+
+
+
+<script src="~/js/landingPage.js"></script>

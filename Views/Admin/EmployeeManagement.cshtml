@@ -1,0 +1,235 @@
+﻿@model List<Employee>
+
+@{
+    ViewData["Title"] = "Employee Management";
+}
+<link href="~/css/Custom.css" rel="stylesheet">
+<div class="container mt-4">
+    <header>
+        <h1>Employee Management</h1>
+        <p>Employee verification and management </p>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Total Employees</div>
+                <div class="metric-value">@ViewBag.TotalEmployees</div>
+                <div class="metric-change positive">↗ +15.3% from last month</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Verified</div>
+                <div class="metric-value">@ViewBag.VerifiedEmployees</div>
+                <div class="metric-change positive">↗ +8.2% from last month</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Rejected</div>
+                <div class="metric-value">@ViewBag.RejectedEmployees</div>
+                <div class="metric-change negative">↘ -2.1% from last month</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Approval Rate</div>
+                <div class="metric-value">@ViewBag.ApprovalRate%</div>
+                <div class="metric-change positive">↗ +3.7% from last month</div>
+            </div>
+        </div>
+    </header>
+
+    <h2 class="mb-4 text-center">Verify Employees</h2>
+
+    <!-- 🔍 Unified Search -->
+    <div class="row mb-3">
+        <div class="col-md-6 offset-md-3">
+            <form id="searchForm">
+                <div class="input-group">
+                    <input type="text" id="searchInput" name="search" class="form-control"
+                           placeholder="Search by status, employee number, or department"
+                           value="@ViewBag.Search" />
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 🧾 Employee Table -->
+    <div id="employeeTableContainer">
+        @await Html.PartialAsync("_EmployeesTable", Model)
+    </div>
+
+</div>
+
+<!-- 💅 Styles -->
+<style>
+    .status-badge {
+        padding: 5px 10px;
+        border-radius: 12px;
+        color: white;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background-color: #28a745;
+    }
+    /* Green */
+    .status-inactive {
+        background-color: #dc3545;
+    }
+    /* Red */
+    .status-pending {
+        background-color: #ffc107;
+        color: black;
+    }
+    /* Yellow */
+
+    .action-buttons a {
+        margin: 0 3px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        color: white;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .btn-small.btn-view {
+        background-color: #17a2b8;
+    }
+
+    .btn-small.btn-edit {
+        background-color: #28a745;
+    }
+
+    .btn-small.btn-delete {
+        background-color: #dc3545;
+    }
+
+    .pagination {
+        margin-top: 20px;
+        justify-content: center;
+    }
+
+    .page-link {
+        cursor: pointer;
+    }
+</style>
+
+<!--  AJAX Logic -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+
+        //  Unified Search Handler
+        $("#searchForm").submit(function (e) {
+            e.preventDefault();
+            loadEmployees(1);
+        });
+
+        //  Pagination (AJAX load)
+        $(document).on("click", ".page-link", function (e) {
+            e.preventDefault();
+            const page = $(this).data("page");
+            loadEmployees(page);
+        });
+
+        //  Approve Employee
+        $(document).on("click", ".approve-btn", function () {
+            const id = $(this).data("id");
+
+            $.post("/Admin/ApproveEmployee", { id: id })
+                .done(function () {
+                    alert("✅ Employee approved successfully!");
+                    loadEmployees(getCurrentPage());
+                })
+                .fail(function () {
+                    alert("❌ Error approving employee");
+                });
+        });
+
+        //  Reject Employee
+        $(document).on("click", ".reject-btn", function () {
+            const id = $(this).data("id");
+
+            $.post("/Admin/RejectEmployee", { id: id })
+                .done(function () {
+                    alert("❌ Employee rejected");
+                    loadEmployees(getCurrentPage());
+                })
+                .fail(function () {
+                    alert("❌ Error rejecting employee");
+                });
+        });
+
+        //  Load employees (for search/pagination)
+        function loadEmployees(page) {
+            const search = $("#searchInput").val();
+
+            $.ajax({
+                url: "/Admin/EmployeeManagement",
+                type: "GET",
+                data: { page: page, search: search },
+                headers: { "X-Requested-With": "XMLHttpRequest" },
+                success: function (data) {
+                    $("#employeeTableContainer").html(data);
+                },
+                error: function () {
+                    alert("Error loading employees.");
+                }
+            });
+        }
+
+        function getCurrentPage() {
+            return parseInt($(".pagination .active").text()) || 1;
+        }
+    });
+</script>
+
+<style>
+    .filter-container {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+        .filter-container input {
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 200px;
+        }
+
+        .filter-container button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+            .filter-container button:hover {
+                background: #0056b3;
+            }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+        .pagination button {
+            padding: 8px 14px;
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+            .pagination button.active {
+                background-color: #007bff;
+                color: white;
+                border-color: #007bff;
+            }
+
+            .pagination button:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+</style>

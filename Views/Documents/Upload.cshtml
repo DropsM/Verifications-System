@@ -1,0 +1,213 @@
+﻿@model List<EmployeeVerification.Models.DocumentModel>
+@{
+    ViewData["Title"] = "Upload Documents";
+    Layout = "_Layout";
+    var total = Model.Count;
+    var uploaded = Model.Count(d => d.Status == EmployeeVerification.Models.DocumentStatus.Uploaded);
+    var progress = total == 0 ? 0 : (double)uploaded / total;
+    var percent = (progress * 100).ToString("F0");
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+    }
+
+    .container {
+        padding: 40px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+    .progress-bar-container {
+        margin: 20px auto;
+        max-width: 600px;
+        text-align: center;
+    }
+
+    .progress-track {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        height: 10px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 10px;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        width: @percent%;
+        transition: width 0.4s ease;
+    }
+
+    .progress-text {
+        color: white;
+        font-weight: 600;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .document-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+
+    .document-card {
+        background: rgba(255, 255, 255, 0.95);
+        border: 2px dashed #cbd5e1;
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+        .document-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .document-card.uploaded {
+            border-color: #22c55e;
+            background: #f0fdf4;
+            border-style: solid;
+        }
+
+    .document-icon {
+        font-size: 45px;
+        margin-bottom: 15px;
+        color: #667eea;
+    }
+
+    .document-card.uploaded .document-icon {
+        color: #22c55e;
+    }
+
+    .document-title {
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+    }
+
+    .document-status {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 15px;
+    }
+
+    .upload-form {
+        margin-top: 10px;
+    }
+
+        .upload-form input[type=file] {
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+
+        .upload-form button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+            .upload-form button:hover {
+                background: linear-gradient(135deg, #5b67d6, #6b3dc0);
+                transform: translateY(-2px);
+            }
+
+    .uploaded-info {
+        color: #22c55e;
+        font-size: 13px;
+        margin-top: 8px;
+    }
+</style>
+
+<div class="container">
+    <div class="header">
+        <h1>Upload Documents</h1>
+        <p>Upload the required documents to complete your employee verification process.</p>
+    </div>
+
+    <div class="progress-bar-container">
+        <div class="progress-track">
+            <div class="progress-fill"></div>
+        </div>
+        <div class="progress-text">
+            @(uploaded == total ? "All documents submitted" : $"{uploaded} of {total} uploaded — {percent}% complete")
+        </div>
+    </div>
+
+    <div class="document-grid">
+        @foreach (var doc in Model)
+        {
+            var uploadedClass = !string.IsNullOrEmpty(doc.Filename) ? "uploaded" : "";
+            var icon = doc.Title switch
+            {
+                "Certified ID Document" => "📄",
+                "Proof of Address" => "🏠",
+                "Proof of Employment" => "📝",
+                "Tax Clearance" => "🛡️",
+                "Bank Statement" => "🏦",
+                "Matric Certificate" => "🎓",
+                _ => "📁"
+            };
+
+            <div class="document-card @uploadedClass">
+                <div class="document-icon">@icon</div>
+                <div class="document-title">@doc.Title</div>
+                <div class="document-status">
+                    @if (!string.IsNullOrEmpty(doc.Filename))
+                    {
+                        <span style="color: #22c55e;">Uploaded & Verified</span>
+                    }
+                    else
+                    {
+                        <span style="color: #f59e0b;">Pending Upload</span>
+                    }
+                </div>
+
+                <form asp-action="UploadDocument" method="post" enctype="multipart/form-data" class="upload-form">
+                    <input type="hidden" name="title" value="@doc.Title" />
+                    <input type="file" name="file" accept=".jpg,.png,.pdf" required />
+                    <button type="submit">Upload File</button>
+                </form>
+
+                @if (!string.IsNullOrEmpty(doc.Filename))
+                {
+                    <div class="uploaded-info">
+                        📁 Uploaded: <b>@doc.Filename</b>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

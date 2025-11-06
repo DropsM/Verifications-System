@@ -1,0 +1,167 @@
+﻿@{
+        Layout = null;
+        ViewData["Title"] = "Home Page";
+}
+<link rel="stylesheet" href="~/css/landingPage.css" />
+
+<meta charset="utf-8">
+    <title>Ghost Busters</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+
+<header>
+    <nav class="container navbar">
+        <div class="logo">
+            <a asp-area="" asp-controller="Home" asp-action="Index">
+                <img src="~/img/logo-2.png" alt="GovVerify Logo" style="width: 140px; height: 40px;">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Features">Features</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="About">About Us</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </li>
+            <li class="nav-item">
+                <a class="log btn-login" asp-area="" asp-controller="Home" asp-action="Login">Login</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Secure Government Employee Verification</h1>
+                <p>Fast, reliable, and compliant verification services for government employees. Streamline your hiring process with our comprehensive background check solutions.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary">Start Verification</a>
+                    <a href="#" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+
+            <h1>Why Choose Ghost Busters?</h1>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🔒</span>
+                    <h3>Bank-Level Security</h3>
+                    <p>Strong encryption and secure data handling ensure your sensitive information remains protected throughout the verification process.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Lightning Fast Results</h3>
+                    <p>Get comprehensive verification results in as little as 24 hours. Our automated systems work around the clock to deliver fast, accurate reports.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📋</span>
+                    <h3>Complete Compliance</h3>
+                    <p>Fully compliant with regulations including POPIA, Equal Employment Opportunity laws, and government security clearance requirements.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Accurate Verification</h3>
+                    <p>99.7% accuracy rate with comprehensive checks including employment history, education, criminal background, and security clearance status.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🏛️</span>
+                    <h3>Government Specialized</h3>
+                    <p>Purpose-built for government agencies with specialized knowledge of federal employment requirements and security protocols.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📞</span>
+                    <h3>24/7 Support</h3>
+                    <p>Dedicated government liaison team available around the clock to assist with urgent verifications and answer questions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Trust Section -->
+
+    <section class="trust-section" id="security">
+        <div class="container">
+            <h2>Trusted by Government Agencies Nationwide</h2>
+            <p>Our platform processes thousands of verifications daily for federal, state, and local government entities.</p>
+            <div class="trust-metrics">
+                <div class="metric">
+                    <span class="metric-number">500+</span>
+                    <div class="metric-label">Government Agencies</div>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">99.7%</span>
+                    <div class="metric-label">Accuracy Rate</div>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">1M+</span>
+                    <div class="metric-label">Verifications Completed</div>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">24hr</span>
+                    <div class="metric-label">Average Turnaround</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer id="contact">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h1>Services</h1>
+                <a href="#">Employment Verification</a>
+                <a href="#">Background Checks</a>
+                <a href="#">Security Clearance</a>
+                <a href="#">Education Verification</a>
+            </div>
+            <div class="footer-section">
+                <h1>Resources</h1>
+                <a href="#">Documentation</a>
+                <a href="#">API Reference</a>
+                <a href="#">Compliance Guide</a>
+                <a href="#">Support Center</a>
+            </div>
+            <div class="footer-section">
+                <h1>Company</h1>
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Support</a>
+            </div>
+            <div class="footer-section">
+                <h1>Contact</h1>
+                <a href="tel:222-031-562-GHOST-BUSTERS">2-031-GHOST-BUSTERS</a>
+                <a href="mailto:support@govverify.gov">support@gostbusters.gov</a>
+                <a href="#">Live Chat Support</a>
+                <a href="#">Schedule Consultation</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Ghost Busters. All rights reserved. | Certified Government Contractor</p>
+        </div>
+    </div>
+</footer>
+   
+
+    <!-- Security Badge -->
+    <div class="security-badge">
+        🔒 GET Vertified
+    </div>
+
+    <script src="~/js/landingPage.js"></script>
